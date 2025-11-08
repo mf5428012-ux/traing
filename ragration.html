@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | WE School</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="login-body">
+<body class="activities-page">
+  <div class="login-container">
+    <h1>Create an Account</h1>
+    <form class="login-form" action="login.html" method="get">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+
+      <button type="submit" class="login-btn">Register</button>
+      <p class="register-link">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </div>
+<script>
+  // حركة ناعمة عند الانتقال بين الصفحات
+  document.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (href && !href.startsWith('#')) {
+        e.preventDefault();
+        document.body.classList.add('fade-out');
+        setTimeout(() => window.location = href, 500);
+      }
+    });
+  });
+</script>
+<script>
+  // يجعل الصفحة تظهر بسلاسة
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.add("loaded");
+  });
+
+  // تأثير عند الضغط على الروابط
+  const links = document.querySelectorAll("a");
+  links.forEach(link => {
+    link.addEventListener("click", e => {
+      const href = link.getAttribute("href");
+      if (href && !href.startsWith("#")) {
+        e.preventDefault();
+        document.body.classList.add("fade-out");
+        setTimeout(() => {
+          window.location.href = href;
+        }, 500);
+      }
+    });
+  });
+</script>
+</body>
+</html>
